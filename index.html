@@ -4786,7 +4786,7 @@
 <pre><code>curl -fsSL https://cdn.licenseware-collector.com/install.sh | sudo TOKEN=&lt;enrolment-token&gt; sh</code></pre>
 <button type="button" class="copy-btn" onclick="copyToClipboard(this)" aria-label="Copy command"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
 </div>
-<p style="margin: 0.5rem 0 0 0; font-size: 0.9375rem; color: var(--text-secondary)" data-i18n="install.linux.oneliner.note">The script picks the right package, checks its <code>SHA256SUMS</code>, installs it, waits for registration and removes what it installed if the machine does not register. Extra options: <code>--proxy URL</code>, <code>--version V</code>, <code>--dry-run</code>. If your sudo rules refuse <code>TOKEN=</code>, save the token in a file and use <code>... | sudo sh -s -- --token-file /root/lc-token</code>.</p>
+<p style="margin: 0.5rem 0 0 0; font-size: 0.9375rem; color: var(--text-secondary)" data-i18n="install.linux.oneliner.note">The script picks the right package, checks the signature of <code>SHA256SUMS</code> (where <code>openssl</code> is installed) and the package against it, installs it, waits for registration and removes what it installed if the machine does not register. Extra options: <code>--proxy URL</code>, <code>--version V</code>, <code>--dry-run</code>. If your sudo rules refuse <code>TOKEN=</code>, save the token in a file and use <code>... | sudo sh -s -- --token-file /root/lc-token</code>. Adding <code>--require-signature</code> makes the install fail on a machine without <code>openssl</code> instead of skipping the signature check.</p>
 </li>
 <li style="margin-bottom: 0.75rem">
 <strong style="color: var(--text)" data-i18n="install.linux.step2">Or download the package and install it yourself</strong>
@@ -4852,7 +4852,7 @@
 <pre><code>curl -fsSL https://cdn.licenseware-collector.com/install.sh | sudo TOKEN=&lt;enrolment-token&gt; sh</code></pre>
 <button type="button" class="copy-btn" onclick="copyToClipboard(this)" aria-label="Copy command"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
 </div>
-<p style="margin: 0.5rem 0 0 0; font-size: 0.9375rem; color: var(--text-secondary)" data-i18n="install.macos.oneliner.note">Downloads the package, checks its <code>SHA256SUMS</code>, installs it and waits for registration (up to 3 minutes).</p>
+<p style="margin: 0.5rem 0 0 0; font-size: 0.9375rem; color: var(--text-secondary)" data-i18n="install.macos.oneliner.note">Downloads the package, checks the signature of <code>SHA256SUMS</code> (where <code>openssl</code> is installed) and the package against it, installs it and waits for registration (up to 3 minutes).</p>
 </li>
 <li style="margin-bottom: 0.75rem">
 <strong style="color: var(--text)" data-i18n="install.macos.step2">Or install by hand</strong>
@@ -7354,7 +7354,7 @@ Below is where to read the collector's logs. It writes them to standard error; t
 
           <h3
             class="section-title"
-           
+
             data-i18n="logs.level.title"
           >
             Log Level
@@ -8813,11 +8813,11 @@ Start-Service licenseware-collector</code></pre>
           "footer.wiki": "Wiki",
           "footer.help": "Help",
           "footer.status": "Status",
-          "install.linux.oneliner.note": "The script picks the right package, checks its <code>SHA256SUMS</code>, installs it, waits for registration and removes what it installed if the machine does not register. Extra options: <code>--proxy URL</code>, <code>--version V</code>, <code>--dry-run</code>. If your sudo rules refuse <code>TOKEN=</code>, save the token in a file and use <code>... | sudo sh -s -- --token-file /root/lc-token</code>.",
+          "install.linux.oneliner.note": "The script picks the right package, checks the signature of <code>SHA256SUMS</code> (where <code>openssl</code> is installed) and the package against it, installs it, waits for registration and removes what it installed if the machine does not register. Extra options: <code>--proxy URL</code>, <code>--version V</code>, <code>--dry-run</code>. If your sudo rules refuse <code>TOKEN=</code>, save the token in a file and use <code>... | sudo sh -s -- --token-file /root/lc-token</code>. Adding <code>--require-signature</code> makes the install fail on a machine without <code>openssl</code> instead of skipping the signature check.",
           "install.linux.env.note": "If sudo refuses <code>TOKEN=</code>, use <code>sudo env TOKEN=&lt;enrolment-token&gt; apt install ...</code>, or create <code>/etc/default/licenseware-collector</code> (mode 0600) containing <code>TOKEN=&lt;enrolment-token&gt;</code> and install without the variable. A fresh install without a token is refused before anything is written.",
           "install.linux.check.note": "Exit code 0 and <code>registered</code> in the output mean the machine is enrolled.",
           "install.unix.ref.settings.desc": "Optional settings for a proxy and a custom CA certificate. See <a href=\"#settings\">Settings</a>.",
-          "install.macos.oneliner.note": "Downloads the package, checks its <code>SHA256SUMS</code>, installs it and waits for registration (up to 3 minutes).",
+          "install.macos.oneliner.note": "Downloads the package, checks the signature of <code>SHA256SUMS</code> (where <code>openssl</code> is installed) and the package against it, installs it and waits for registration (up to 3 minutes).",
           "install.macos.step2.note": "<code>installer</code> does not pass environment variables to the package, so the token goes in the env file first. If it fails, the reason is in <code>/var/log/install.log</code>.",
           "install.macos.step3": "Check it works",
           "install.macos.check.note": "Exit code 0 and <code>registered</code> in the output mean the Mac is enrolled.",
@@ -9245,11 +9245,11 @@ Start-Service licenseware-collector</code></pre>
           "footer.wiki": "Wiki",
           "footer.help": "Ayuda",
           "footer.status": "Estado",
-          "install.linux.oneliner.note": "El script elige el paquete adecuado, comprueba su <code>SHA256SUMS</code>, lo instala, espera al registro y elimina lo que instaló si la máquina no se registra. Opciones adicionales: <code>--proxy URL</code>, <code>--version V</code>, <code>--dry-run</code>. Si sus reglas de sudo rechazan <code>TOKEN=</code>, guarde el token en un archivo y use <code>... | sudo sh -s -- --token-file /root/lc-token</code>.",
+          "install.linux.oneliner.note": "El script elige el paquete adecuado, comprueba la firma de <code>SHA256SUMS</code> (donde <code>openssl</code> está instalado) y el paquete contra él, lo instala, espera al registro y elimina lo que instaló si la máquina no se registra. Opciones adicionales: <code>--proxy URL</code>, <code>--version V</code>, <code>--dry-run</code>. Si sus reglas de sudo rechazan <code>TOKEN=</code>, guarde el token en un archivo y use <code>... | sudo sh -s -- --token-file /root/lc-token</code>. Si añade <code>--require-signature</code>, la instalación falla en una máquina sin <code>openssl</code> en lugar de omitir la comprobación de la firma.",
           "install.linux.env.note": "Si sudo rechaza <code>TOKEN=</code>, use <code>sudo env TOKEN=&lt;enrolment-token&gt; apt install ...</code>, o cree <code>/etc/default/licenseware-collector</code> (modo 0600) con <code>TOKEN=&lt;enrolment-token&gt;</code> e instale sin la variable. Una instalación nueva sin token se rechaza antes de escribir nada.",
           "install.linux.check.note": "El código de salida 0 y <code>registered</code> en la salida significan que la máquina está inscrita.",
           "install.unix.ref.settings.desc": "Ajustes opcionales para un proxy y un certificado de CA personalizado. Consulte <a href=\"#settings\">Ajustes</a>.",
-          "install.macos.oneliner.note": "Descarga el paquete, comprueba su <code>SHA256SUMS</code>, lo instala y espera al registro (hasta 3 minutos).",
+          "install.macos.oneliner.note": "Descarga el paquete, comprueba la firma de <code>SHA256SUMS</code> (donde <code>openssl</code> está instalado) y el paquete contra él, lo instala y espera al registro (hasta 3 minutos).",
           "install.macos.step2.note": "<code>installer</code> no pasa variables de entorno al paquete, por eso el token se guarda antes en el archivo de entorno. Si falla, el motivo está en <code>/var/log/install.log</code>.",
           "install.macos.step3": "Compruebe que funciona",
           "install.macos.check.note": "El código de salida 0 y <code>registered</code> en la salida significan que el Mac está inscrito.",
